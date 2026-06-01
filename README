@@ -1,0 +1,25 @@
+GeoAI-Based Field Segmentation and Plot Boundary Extraction
+
+[![Open In Colab](https://colab.research.google.com/assets/colab-badge.svg)](https://https://colab.research.google.com/drive/1RB346QZCspVLiYUG4hOZCs8SBlPOw72e?usp=sharing)
+
+Proyek ini merupakan bagian dari Tugas Akhir saya yang berfokus pada Geospatial Artificial Intelligence (GeoAI). Fokus utama proyek ini adalah mengotomatisasi pemetaan lahan pertanian melalui segmentasi bidang individual (individual field segmentation) dan ekstraksi batas petak lahan (plot boundary extraction) menggunakan citra satelit resolusi tinggi dan data vektor geospasial.
+
+Teknologi ini dirancang sebagai akselerator untuk digitalisasi pemetaan asuransi pertanian, pemantauan tata guna lahan, serta mendukung implementasi precision agriculture.
+
+Proyek ini dibangun menggunakan ekosistem Python dengan library khusus berikut:
+- Geospatial Analysis: `Rasterio` (manajemen data raster), `GeoPandas` & `Shapely` (manipulasi data vektor koordinat).
+- Computer Vision: `OpenCV` (pemrosesan citra digital & operasi morfologi).
+- Data Science & Visualization: `NumPy`, `Matplotlib`.
+
+- Data Raster: Citra Satelit Resolusi Tinggi (`data.tif`).
+- Data Vektor: Poligon lahan ground truth (`kkuta.gpkg`) yang memuat lebih dari 39.000+ poligon koordinat lahan sawah.
+- Coordinate Reference System (CRS): Seluruh data diproyeksikan ke sistem koordinat EPSG:3857 (WGS 84 / Pseudo-Mercator) untuk memastikan akurasi spasial metrik yang tepat.
+
+1. CRS Alignment & Spatial Matching: Menyelaraskan secara otomatis sistem koordinat data vektor (`.gpkg`) agar presisi dengan matriks koordinat georeferensi pada citra satelit (`.tif`).
+2. Geospatial Rasterization: Mengonversi geometri poligon vektor yang kompleks menjadi bentuk binary mask array yang sesuai dengan dimensi piksel citra satelit.
+3. Morphological Boundary Extraction: Menerapkan operasi morfologi Citra berupa Dilasi dan Erosi menggunakan kernel `cv2.MORPH_ELLIPSE` untuk memisahkan batas antar petak sawah yang saling menempel, sehingga menghasilkan output batas lahan (`mask_boundary`) yang terisolasi dengan jelas.
+
+Struktur File Repository
+├── geospatial_segmentation.ipynb  # Main Google Colab notebook
+├── requirements.txt               # Dependensi library python
+└── README.md                      # Dokumentasi proyek (Halaman ini)
